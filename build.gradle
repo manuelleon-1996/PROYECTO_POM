@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.0.12'
+}
+
+group = 'com.choucair'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // SERENITY
+    implementation 'net.serenity-bdd:serenity-core:4.0.12'
+    implementation 'net.serenity-bdd:serenity-screenplay:4.0.12'
+    implementation 'net.serenity-bdd:serenity-cucumber:4.0.12'
+
+    // SELENIUM ACTUAL (compatible con Java 11+)
+    implementation 'org.seleniumhq.selenium:selenium-java:4.27.0'
+
+    // WebDriverManager (solo si quieres usarlo)
+    implementation 'io.github.bonigarcia:webdrivermanager:5.9.2'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+
+    //excel
+    implementation 'org.apache.poi:poi:5.2.5'
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+}
+
+test {
+    useJUnit()
+}
+
+tasks.withType(JavaCompile) {
+    sourceCompatibility = '11'
+    targetCompatibility = '11'
+}
